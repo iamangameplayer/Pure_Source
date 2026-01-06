@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pure Source - Login</title>
+
+  <style>
+    body{
+      background:#f3f5ff;
+      font-family:Arial, Helvetica, sans-serif;
+      margin:0;
+    }
+
+    .container{
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .form-box{
+      background:#fff;
+      padding:30px 40px;
+      border-radius:10px;
+      box-shadow:0 0 15px rgba(0,0,0,0.1);
+      width:350px;
+    }
+
+    .form-box h2{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .input-group{
+      margin-bottom:15px;
+    }
+
+    .input-group label{
+      font-size:14px;
+    }
+
+    .input-group input{
+      width:100%;
+      padding:10px;
+      margin-top:5px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .bottom-row{
+      display:flex;
+      justify-content:space-between;
+      font-size:14px;
+      margin-top:8px;
+    }
+
+    .btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:#5a67ff;
+      color:#fff;
+      border-radius:5px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:#404bff;
+    }
+
+    .register-link{
+      text-align:center;
+      margin-top:12px;
+      font-size:14px;
+    }
+
+    .register-link a{
+      text-decoration:none;
+      color:#5a67ff;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <form class="form-box" method="POST">
+      {% csrf_token %}
+
+    <h2>Login</h2>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+    </div>
+
+    <div class="bottom-row">
+      <label><input type="checkbox"> Remember me</label>
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <br>
+
+    <button type="submit" class="btn">Login</button>
+     {% if error %}
+      <p style="color:red; text-align:center;">{{ error }}</p>
+      {% endif %}
+      {% if success %}
+      <p style="color:green; text-align:center;">{{ success }}</p>
+      {% endif %}
+    <div class="register-link">
+      Don't have an account?
+      <a href="{% url 'register' %}">Register</a>
+    </div>
+
+  </form>
+
+</div>
+
+</body>
+</html>
